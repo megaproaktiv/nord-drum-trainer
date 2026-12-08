@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NordDrum Trainer
+Comment=Drum practice with grooves, songs and scoring for the Nord Drum 3P
+Exec=norddrum-trainer
+Icon=norddrum-trainer
+Terminal=false
+Categories=AudioVideo;Audio;Music;Education;

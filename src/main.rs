@@ -1,3 +1,6 @@
+// no console window behind the app in Windows release builds
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 mod analysis;
 mod audio;
 mod drums;
@@ -34,9 +37,15 @@ fn main() -> eframe::Result<()> {
         }
         return Ok(());
     }
+    if args.iter().any(|a| a == "--version") {
+        println!("NordDrum Trainer {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     if let Some(i) = args.iter().position(|a| a == "--write-icon") {
+        // --write-icon [path] [size]
         let path = args.get(i + 1).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("Assets/icon.png"));
-        match icon::save_png(&path) {
+        let size = args.get(i + 2).and_then(|s| s.parse().ok()).unwrap_or(icon::SIZE);
+        match icon::save_png(&path, size) {
             Ok(()) => println!("icon written to {}", path.display()),
             Err(e) => println!("error: {e}"),
         }
@@ -49,7 +58,7 @@ fn main() -> eframe::Result<()> {
         .map(PathBuf::from);
 
     let mut vp = egui::ViewportBuilder::default()
-        .with_title("NordDrum Trainer")
+        .with_title(concat!("NordDrum Trainer v", env!("CARGO_PKG_VERSION")))
         .with_inner_size([1280.0, 840.0])
         .with_min_inner_size([960.0, 640.0])
         .with_icon(std::sync::Arc::new(icon::icon_data()));

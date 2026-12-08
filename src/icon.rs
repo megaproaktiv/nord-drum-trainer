@@ -141,9 +141,9 @@ fn sample(px: f32, py: f32) -> Rgba {
     c
 }
 
-/// RGBA pixels (straight alpha), `SIZE` x `SIZE`.
-pub fn pixels() -> Vec<u8> {
-    let n = SIZE as usize;
+/// RGBA pixels (straight alpha), `n` x `n`.
+pub fn pixels(n: u32) -> Vec<u8> {
+    let n = n as usize;
     let ss = 3usize;
     let mut out = vec![0u8; n * n * 4];
     for y in 0..n {
@@ -174,9 +174,10 @@ pub fn pixels() -> Vec<u8> {
 }
 
 pub fn icon_data() -> egui::IconData {
-    egui::IconData { rgba: pixels(), width: SIZE, height: SIZE }
+    egui::IconData { rgba: pixels(SIZE), width: SIZE, height: SIZE }
 }
 
-pub fn save_png(path: &std::path::Path) -> Result<(), String> {
-    image::save_buffer(path, &pixels(), SIZE, SIZE, image::ColorType::Rgba8).map_err(|e| e.to_string())
+pub fn save_png(path: &std::path::Path, size: u32) -> Result<(), String> {
+    let size = size.clamp(16, 2048);
+    image::save_buffer(path, &pixels(size), size, size, image::ColorType::Rgba8).map_err(|e| e.to_string())
 }
