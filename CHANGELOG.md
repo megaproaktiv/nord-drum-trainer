@@ -15,6 +15,7 @@ First release with ready-made packages for macOS, Linux and Windows.
   with these notes whenever a `v*` tag is pushed.
 - Packaging scripts: `scripts/package-macos.sh` and `scripts/package-linux.sh`.
 - `--version` on the command line; the window title shows the version.
+- README with screenshots, download and install notes.
 
 ### Changed
 - Windows release builds open without a console window.
