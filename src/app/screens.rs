@@ -768,12 +768,12 @@ impl App {
         for (i, v) in self.peaks.iter().enumerate() {
             let x = r.left() + i as f32 / n as f32 * w;
             let h = v * r.height() * 0.48;
-            p.line_segment([pos2(x, r.center().y - h), pos2(x, r.center().y + h)], Stroke::new(1.0, Color32::from_rgb(90, 110, 140)));
+            p.line_segment([pos2(x, r.center().y - h), pos2(x, r.center().y + h)], Stroke::new(1.0_f32, Color32::from_rgb(90, 110, 140)));
         }
         let xo = r.left() + (setup.offset as f64 / dur) as f32 * w;
-        p.line_segment([pos2(xo, r.top()), pos2(xo, r.bottom())], Stroke::new(2.0, ACCENT));
+        p.line_segment([pos2(xo, r.top()), pos2(xo, r.bottom())], Stroke::new(2.0_f32, ACCENT));
         let xp = r.left() + (now / dur) as f32 * w;
-        p.line_segment([pos2(xp, r.top()), pos2(xp, r.bottom())], Stroke::new(2.0, Color32::WHITE));
+        p.line_segment([pos2(xp, r.top()), pos2(xp, r.bottom())], Stroke::new(2.0_f32, Color32::WHITE));
         if let Some(pos) = resp.interact_pointer_pos() {
             if resp.clicked() || resp.dragged() {
                 let t = ((pos.x - r.left()) / w).clamp(0.0, 1.0) as f64 * dur;
@@ -806,7 +806,7 @@ impl App {
             }
             let x = r.left() + c as f32;
             let h = m * r.height() * 0.48;
-            p.line_segment([pos2(x, r.center().y - h), pos2(x, r.center().y + h)], Stroke::new(1.0, Color32::from_rgb(110, 130, 165)));
+            p.line_segment([pos2(x, r.center().y - h), pos2(x, r.center().y + h)], Stroke::new(1.0_f32, Color32::from_rgb(110, 130, 165)));
         }
         let beat = 60.0 / setup.bpm as f64;
         let k0 = ((t0 - setup.offset as f64) / beat).floor() as i64;
@@ -819,7 +819,7 @@ impl App {
             let bpb = setup.sig.beats() as i64;
             let down = k.rem_euclid(bpb) == 0;
             let col = if k == 0 { ACCENT } else if down { Color32::from_rgb(230, 200, 120) } else { Color32::from_gray(110) };
-            p.line_segment([pos2(x, r.top()), pos2(x, r.bottom())], Stroke::new(if down { 2.0 } else { 1.0 }, col));
+            p.line_segment([pos2(x, r.top()), pos2(x, r.bottom())], Stroke::new(if down { 2.0 } else { 1.0_f32 }, col));
             if down && k >= 0 {
                 p.text(pos2(x + 3.0, r.top() + 2.0), Align2::LEFT_TOP, format!("bar {}", k / bpb + 1), FontId::proportional(11.0), col);
             }
@@ -832,7 +832,7 @@ impl App {
                 }
             }
         }
-        p.line_segment([pos2(r.center().x, r.top()), pos2(r.center().x, r.bottom())], Stroke::new(2.0, Color32::WHITE));
+        p.line_segment([pos2(r.center().x, r.top()), pos2(r.center().x, r.bottom())], Stroke::new(2.0_f32, Color32::WHITE));
         ui.label(
             RichText::new("Yellow lines = bar starts, grey = beats, orange = where the groove starts, green dots = your taps. The lines should sit on the drum hits of the song.")
                 .small()

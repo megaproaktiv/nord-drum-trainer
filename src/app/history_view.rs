@@ -69,7 +69,7 @@ fn bar_chart(ui: &mut Ui, labels: &[String], values: &[f64], metric: Metric, hig
     for k in 0..=4 {
         let v = max * k as f64 / 4.0;
         let y = plot.bottom() - plot.height() * k as f32 / 4.0;
-        p.line_segment([pos2(plot.left(), y), pos2(plot.right(), y)], Stroke::new(1.0, Color32::from_gray(55)));
+        p.line_segment([pos2(plot.left(), y), pos2(plot.right(), y)], Stroke::new(1.0_f32, Color32::from_gray(55)));
         let txt = match metric {
             Metric::Accuracy => format!("{v:.0}%"),
             Metric::Points => format!("{v:.0}"),
@@ -195,7 +195,7 @@ impl App {
         let p = ui.painter_at(rect);
         let practised: std::collections::HashSet<NaiveDate> = self.history.records.iter().map(|r| r.date()).collect();
         if self.hist_sel == HistSel::Month(first) {
-            p.rect_stroke(rect.shrink(1.0), 6.0, Stroke::new(2.0, ACCENT), StrokeKind::Inside);
+            p.rect_stroke(rect.shrink(1.0), 6.0, Stroke::new(2.0_f32, ACCENT), StrokeKind::Inside);
         }
         p.text(pos2(rect.left() + cw / 2.0, rect.top() + head / 2.0), Align2::CENTER_CENTER, "Week", FontId::proportional(12.0), Color32::from_gray(140));
         for (i, wd) in WEEKDAYS.iter().enumerate() {
@@ -209,7 +209,7 @@ impl App {
             let row = Rect::from_min_size(pos2(rect.left(), y), vec2(cw * 8.0, ch));
             if self.hist_sel == HistSel::Week(monday) {
                 p.rect_filled(row.shrink(2.0), 6.0, Color32::from_rgba_unmultiplied(240, 140, 50, 40));
-                p.rect_stroke(row.shrink(2.0), 6.0, Stroke::new(1.5, ACCENT), StrokeKind::Inside);
+                p.rect_stroke(row.shrink(2.0), 6.0, Stroke::new(1.5_f32, ACCENT), StrokeKind::Inside);
             }
             let wk = Rect::from_min_size(pos2(rect.left(), y), vec2(cw, ch));
             let hov_wk = hover.map(|h| wk.contains(h)).unwrap_or(false);
@@ -231,7 +231,7 @@ impl App {
                     p.circle_filled(c, r, Color32::from_gray(60));
                 }
                 if practised.contains(&date) {
-                    p.circle_stroke(c, r, Stroke::new(2.5, if in_month { ACCENT } else { ACCENT.gamma_multiply(0.4) }));
+                    p.circle_stroke(c, r, Stroke::new(2.5_f32, if in_month { ACCENT } else { ACCENT.gamma_multiply(0.4) }));
                 }
                 let col = if !in_month {
                     Color32::from_gray(85)
@@ -243,7 +243,7 @@ impl App {
                 let size = if date == today { 17.0 } else { 15.0 };
                 p.text(c, Align2::CENTER_CENTER, format!("{}", date.day()), FontId::proportional(size), col);
                 if date == today {
-                    p.line_segment([pos2(c.x - 7.0, c.y + 11.0), pos2(c.x + 7.0, c.y + 11.0)], Stroke::new(2.0, Color32::WHITE));
+                    p.line_segment([pos2(c.x - 7.0, c.y + 11.0), pos2(c.x + 7.0, c.y + 11.0)], Stroke::new(2.0_f32, Color32::WHITE));
                 }
                 if resp.clicked() && hov {
                     click = Some(HistSel::Day(date));
@@ -259,7 +259,7 @@ impl App {
         ui.add_space(4.0);
         ui.horizontal(|ui| {
             let (r, _) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::hover());
-            ui.painter().circle_stroke(r.center(), 7.0, Stroke::new(2.5, ACCENT));
+            ui.painter().circle_stroke(r.center(), 7.0, Stroke::new(2.5_f32, ACCENT));
             ui.label(RichText::new("practised").color(Color32::from_gray(170)));
             ui.add_space(10.0);
             ui.label(RichText::new("underlined = today").color(Color32::from_gray(170)));

@@ -449,7 +449,7 @@ fn learn_chart(ui: &mut Ui, r: &LearnResult) {
     };
     band(r.win.1, Color32::from_rgba_unmultiplied(230, 190, 60, 22));
     band(r.win.0, Color32::from_rgba_unmultiplied(80, 200, 120, 30));
-    p.line_segment([pos2(rect.left(), rect.center().y), pos2(rect.right(), rect.center().y)], Stroke::new(1.0, Color32::from_gray(90)));
+    p.line_segment([pos2(rect.left(), rect.center().y), pos2(rect.right(), rect.center().y)], Stroke::new(1.0_f32, Color32::from_gray(90)));
     if let (Some(first), Some(last)) = (r.taps.first(), r.taps.last()) {
         let span = (last.0 - first.0).max(0.1);
         let x = |t: f64| rect.left() + 10.0 + ((t - first.0) / span) as f32 * (rect.width() - 20.0);
@@ -470,10 +470,10 @@ fn learn_chart(ui: &mut Ui, r: &LearnResult) {
             if used {
                 p.circle_filled(c, 4.0, col);
             } else {
-                p.circle_stroke(c, 4.0, Stroke::new(1.5, col));
+                p.circle_stroke(c, 4.0, Stroke::new(1.5_f32, col));
             }
             if r.beat1.get(idx).copied().unwrap_or(false) {
-                p.circle_stroke(c, 7.5, Stroke::new(1.5, Color32::WHITE));
+                p.circle_stroke(c, 7.5, Stroke::new(1.5_f32, Color32::WHITE));
             }
         }
     }

@@ -20,8 +20,10 @@ jobs:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Test
         run: cargo test
-      - name: Build universal app
+      - name: Build app for macOS 11 or later (universal)
         run: scripts/package-macos.sh
+      - name: Build app for macOS 10.13 - 10.15 (Intel)
+        run: scripts/package-macos.sh legacy
       - uses: actions/upload-artifact@v4
         with:
           name: macos

@@ -40,10 +40,10 @@ pub fn staff(ui: &mut Ui, g: &Groove, width: f32, height: f32, ov: &Overlay) {
     let y = |pos: i32| bottom - pos as f32 * sp / 2.0;
     let left = rect.left() + 58.0;
     let right = rect.right() - 14.0;
-    let ink = Stroke::new(1.2, INK);
+    let ink = Stroke::new(1.2_f32, INK);
     for l in 0..5 {
         let yy = y(l * 2);
-        p.line_segment([pos2(rect.left() + 12.0, yy), pos2(right, yy)], Stroke::new(1.0, INK));
+        p.line_segment([pos2(rect.left() + 12.0, yy), pos2(right, yy)], Stroke::new(1.0_f32, INK));
     }
     // percussion clef + 4/4
     let cx = rect.left() + 22.0;
@@ -58,7 +58,7 @@ pub fn staff(ui: &mut Ui, g: &Groove, width: f32, height: f32, ov: &Overlay) {
     // bar lines
     for b in 1..=g.bars {
         let x = left + b as f32 * bar_w;
-        let w = if b == g.bars { 2.5 } else { 1.0 };
+        let w = if b == g.bars { 2.5 } else { 1.0_f32 };
         p.line_segment([pos2(x, y(0)), pos2(x, y(8))], Stroke::new(w, INK));
     }
     // beat shading
@@ -89,7 +89,7 @@ pub fn staff(ui: &mut Ui, g: &Groove, width: f32, height: f32, ov: &Overlay) {
                 p.line_segment([pos2(x - r * 1.8, y(10)), pos2(x + r * 1.8, y(10))], ink);
             }
             if i.is_cymbal() {
-                let st = Stroke::new(2.0, col);
+                let st = Stroke::new(2.0_f32, col);
                 p.line_segment([c + vec2(-r, -r), c + vec2(r, r)], st);
                 p.line_segment([c + vec2(-r, r), c + vec2(r, -r)], st);
             } else {
@@ -119,7 +119,7 @@ pub fn staff(ui: &mut Ui, g: &Groove, width: f32, height: f32, ov: &Overlay) {
                 );
             } else {
                 let sx = stems[i].1;
-                p.line_segment([pos2(sx, yy), pos2(sx + sp * 0.9, yy + sp * 1.0)], Stroke::new(2.0, INK));
+                p.line_segment([pos2(sx, yy), pos2(sx + sp * 0.9, yy + sp * 1.0)], Stroke::new(2.0_f32, INK));
             }
         }
         i = j + 1;
@@ -135,13 +135,13 @@ pub fn staff(ui: &mut Ui, g: &Groove, width: f32, height: f32, ov: &Overlay) {
     for &(pos, ins) in ov.extras {
         let x = step_x(left, bar_w, spb, pos);
         let c = pos2(x, y(ins.staff_pos()));
-        p.circle_stroke(c, r * 1.3, Stroke::new(2.0, Color32::from_rgb(220, 70, 60)));
+        p.circle_stroke(c, r * 1.3, Stroke::new(2.0_f32, Color32::from_rgb(220, 70, 60)));
     }
     if let Some(ph) = ov.playhead {
         let x = step_x(left, bar_w, spb, ph - 0.5);
         p.line_segment(
             [pos2(x, rect.top() + 6.0), pos2(x, rect.bottom() - 6.0)],
-            Stroke::new(3.0, Color32::from_rgba_unmultiplied(230, 120, 40, 200)),
+            Stroke::new(3.0_f32, Color32::from_rgba_unmultiplied(230, 120, 40, 200)),
         );
     }
 }
@@ -167,7 +167,7 @@ pub fn grid(
     let sense = if editable { Sense::click() } else { Sense::hover() };
     let (rect, resp) = ui.allocate_exact_size(vec2(w, h), sense);
     let p = ui.painter_at(rect);
-    let line = Stroke::new(1.0, Color32::from_gray(185));
+    let line = Stroke::new(1.0_f32, Color32::from_gray(185));
     p.rect_filled(rect, 4.0, Color32::WHITE);
     let cur = ov.playhead.map(|x| (x.floor() as usize).min(total.saturating_sub(1)));
     let cell = |r: usize, c: usize| -> Rect {
@@ -223,7 +223,7 @@ pub fn grid(
                 let col = (ov.note_color)(*ins, c).unwrap_or(INK);
                 let rad = (row_h.min(cell_w) * 0.18).max(3.0);
                 if ins.is_cymbal() {
-                    let st = Stroke::new(2.0, col);
+                    let st = Stroke::new(2.0_f32, col);
                     let ctr = cr.center();
                     p.line_segment([ctr + vec2(-rad, -rad), ctr + vec2(rad, rad)], st);
                     p.line_segment([ctr + vec2(-rad, rad), ctr + vec2(rad, -rad)], st);
@@ -231,7 +231,7 @@ pub fn grid(
                     p.circle_filled(cr.center(), rad, col);
                 }
                 if (ov.note_color)(*ins, c).is_some() {
-                    p.rect_stroke(cr.shrink(3.0), 3.0, Stroke::new(2.0, col), StrokeKind::Inside);
+                    p.rect_stroke(cr.shrink(3.0), 3.0, Stroke::new(2.0_f32, col), StrokeKind::Inside);
                 }
             }
         }
@@ -241,7 +241,7 @@ pub fn grid(
             let c = (pos.round() as usize).min(total - 1);
             let cr = cell(ri + 1, c);
             let x = rect.left() + head_w + pos as f32 * cell_w + cell_w * 0.5;
-            p.circle_stroke(pos2(x.clamp(cr.left() - cell_w, cr.right() + cell_w), cr.center().y), 6.0, Stroke::new(2.0, Color32::from_rgb(220, 70, 60)));
+            p.circle_stroke(pos2(x.clamp(cr.left() - cell_w, cr.right() + cell_w), cr.center().y), 6.0, Stroke::new(2.0_f32, Color32::from_rgb(220, 70, 60)));
         }
     }
     if hand_row {
@@ -267,7 +267,7 @@ pub fn grid(
         let bar_end = c % g.steps_per_bar == 0;
         p.line_segment(
             [pos2(x, rect.top()), pos2(x, rect.bottom())],
-            if bar_end { Stroke::new(2.0, Color32::from_gray(90)) } else { line },
+            if bar_end { Stroke::new(2.0_f32, Color32::from_gray(90)) } else { line },
         );
     }
     p.rect_stroke(rect, 4.0, line, StrokeKind::Inside);
@@ -287,7 +287,7 @@ pub fn grid(
         if resp.hovered() {
             if let Some(pos) = ui.ctx().pointer_hover_pos() {
                 if let Some((ri, c)) = hit_index(pos, rect, head_w, cell_w, row_h, n_rows, total) {
-                    p.rect_stroke(cell(ri + 1, c).shrink(1.0), 2.0, Stroke::new(2.0, Color32::from_rgb(60, 140, 230)), StrokeKind::Inside);
+                    p.rect_stroke(cell(ri + 1, c).shrink(1.0), 2.0, Stroke::new(2.0_f32, Color32::from_rgb(60, 140, 230)), StrokeKind::Inside);
                 }
             }
         }

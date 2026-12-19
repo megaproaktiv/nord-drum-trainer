@@ -45,6 +45,7 @@ Get the latest version from the [Releases page](../../releases/latest):
 | System | File |
 | --- | --- |
 | macOS 11 or later (Apple Silicon and Intel) | `NordDrum-Trainer-vX.Y.Z-macos-universal.zip` |
+| macOS 10.13 - 10.15: High Sierra, Mojave, Catalina (Intel) | `NordDrum-Trainer-vX.Y.Z-macos-legacy-intel.zip` |
 | Windows 10/11 (64-bit) | `NordDrum-Trainer-vX.Y.Z-windows-x64.zip` |
 | Linux (64-bit) | `NordDrum-Trainer-vX.Y.Z-linux-x64.tar.gz` |
 
@@ -76,7 +77,8 @@ sudo apt-get install pkg-config libasound2-dev libgtk-3-dev libxkbcommon-dev \
 
 Packages:
 
-- `scripts/package-macos.sh` builds the universal `.app` and a zip in `dist/`.
+- `scripts/package-macos.sh` builds the universal `.app` for macOS 11 or later and a zip in `dist/`;
+  `scripts/package-macos.sh legacy` builds the Intel app for macOS 10.13 - 10.15.
 - `scripts/package-linux.sh` builds the Linux tarball.
 - Pushing a `v*` tag runs the [release workflow](.github/workflows/release.yml), which builds all
   three systems and publishes a GitHub release with the notes from [CHANGELOG.md](CHANGELOG.md).

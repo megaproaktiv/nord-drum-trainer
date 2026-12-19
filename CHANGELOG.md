@@ -4,6 +4,18 @@ All notable changes to NordDrum Trainer. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-19
+
+### Added
+- A second Mac app for older Macs: **macOS 10.13 - 10.15** (High Sierra, Mojave, Catalina) on
+  Intel, as `NordDrum-Trainer-v0.2.1-macos-legacy-intel.zip`. The universal app stays for
+  macOS 11 or later (Apple Silicon and Intel).
+- `scripts/package-macos.sh legacy` builds the older-Mac app; the release workflow builds both.
+
+### Fixed
+- Float literals that newer Rust compilers warn about (they will become errors in a future Rust
+  version).
+
 ## [0.2.0] - 2026-12-08
 
 First release with ready-made packages for macOS, Linux and Windows.
